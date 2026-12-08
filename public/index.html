@@ -20,6 +20,7 @@
       <nav aria-label="Основная навигация">
         <a class="nav-link" href="#projects">Проекты</a>
         <a class="nav-link" href="#bots">Боты</a>
+        <a class="nav-link" href="#about">О себе</a>
         <a class="nav-link" href="#contacts">Связь</a>
       </nav>
     </div>
@@ -140,6 +141,17 @@
       <p class="project-description" id="bots-status" role="status">Боты пока не добавлены.</p>
       <div class="project-grid" id="bot-grid"></div>
     </section>
+    <section id="about" class="projects shell about" aria-labelledby="about-title" data-reveal>
+      <div>
+        <p class="eyebrow"><span></span>О себе</p>
+        <h2 id="about-title">Привет, я Александр.</h2>
+      </div>
+      <div class="about-copy">
+        <p>Проектирую и разрабатываю сайты для бизнеса. Делаю лендинги, каталоги, калькуляторы и формы онлайн-записи. Ещё создаю ботов для задач, которые удобнее решать прямо в чате.</p>
+        <p>Если вам нужен сайт или бот, напишите мне. Расскажите, какую задачу хотите решить, и обсудим подход.</p>
+        <a class="visit-link" href="#contacts">Как со мной связаться</a>
+      </div>
+    </section>
     <section id="contacts" class="projects shell" aria-labelledby="contacts-title" data-reveal>
       <div class="section-header"><h2 id="contacts-title">Связаться со мной</h2></div>
       <div class="contact-links">
@@ -197,6 +209,10 @@
           <label>Описание (необязательно)<textarea name="description" rows="2" maxlength="360"></textarea></label>
           <button class="visit-link">Получить первый экран и добавить</button>
         </form>
+        <section class="cabinet-form" aria-labelledby="manage-sites-title">
+          <h3 id="manage-sites-title">Управление сайтами</h3>
+          <ul id="manage-sites" class="manage-sites"></ul>
+        </section>
         <form id="bot-form" class="cabinet-form">
           <h3>Добавить бота</h3>
           <label>Название<input required name="title" maxlength="100"></label>
