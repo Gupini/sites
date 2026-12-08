@@ -3,11 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0e">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="Портфолио веб-проектов. Шесть сайтов с первыми экранами и описаниями.">
-  <title>Портфолио — Веб-дизайн и разработка</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <title>victim mark — Александр, веб-разработка</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23160909'/%3E%3Cpath d='M13 18 32 51 51 18h-9L32 36 22 18z' fill='%23ff5857'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="motion.js" defer></script>
   <script src="cabinet.js" defer></script>
@@ -16,29 +18,28 @@
   <a class="skip-link" href="#projects">К проектам</a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Портфолио</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>victim mark</a>
       <nav aria-label="Основная навигация">
-        <a class="nav-link" href="#projects">Проекты</a>
-        <a class="nav-link" href="#bots">Боты</a>
-        <a class="nav-link" href="#about">О себе</a>
+        <a class="nav-link view-link" href="#projects">Проекты</a>
+        <a class="nav-link view-link" href="#bots">Боты</a>
         <a class="nav-link" href="#contacts">Связь</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section id="about" class="hero" aria-labelledby="hero-title">
       <div class="shell hero-inner">
         <div class="hero-art" aria-hidden="true">
           <div class="hero-grid"></div>
-          <img class="hero-image" src="assets/chrome.webp" alt="" width="1400" height="1050" fetchpriority="high">
-          <span class="hero-cross hero-cross-top"></span>
-          <span class="hero-cross hero-cross-bottom"></span>
+          <div class="red-orbit">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
         </div>
         <div class="hero-copy">
           <p class="eyebrow"><span></span>Веб-дизайн и разработка</p>
-          <h1 id="hero-title">Сайты с<br><strong>характером<span>.</span></strong></h1>
-          <p class="hero-description">Шесть веб-проектов — от сайта салона с онлайн-записью до интерактивного брендбука.</p>
+          <h1 id="hero-title">Привет, я <strong>Александр<span>.</span></strong></h1>
+          <p class="hero-description">Создаю сайты и ботов для бизнеса. Делаю лендинги, каталоги, калькуляторы и формы онлайн-записи.</p>
           <a class="primary-link" href="#projects"><span class="grid-icon" aria-hidden="true"></span>Смотреть проекты</a>
         </div>
       </div>
@@ -141,17 +142,6 @@
       <p class="project-description" id="bots-status" role="status">Боты пока не добавлены.</p>
       <div class="project-grid" id="bot-grid"></div>
     </section>
-    <section id="about" class="projects shell about" aria-labelledby="about-title" data-reveal>
-      <div>
-        <p class="eyebrow"><span></span>О себе</p>
-        <h2 id="about-title">Привет, я Александр.</h2>
-      </div>
-      <div class="about-copy">
-        <p>Проектирую и разрабатываю сайты для бизнеса. Делаю лендинги, каталоги, калькуляторы и формы онлайн-записи. Ещё создаю ботов для задач, которые удобнее решать прямо в чате.</p>
-        <p>Если вам нужен сайт или бот, напишите мне. Расскажите, какую задачу хотите решить, и обсудим подход.</p>
-        <a class="visit-link" href="#contacts">Как со мной связаться</a>
-      </div>
-    </section>
     <section id="contacts" class="projects shell" aria-labelledby="contacts-title" data-reveal>
       <div class="section-header"><h2 id="contacts-title">Связаться со мной</h2></div>
       <div class="contact-links">
@@ -163,7 +153,7 @@
 
   <footer class="footer">
     <div class="shell footer-inner">
-      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Портфолио</span>
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>victim mark</span>
       <div class="footer-actions">
         <button type="button" class="visit-link" id="open-cabinet">Личный кабинет</button>
         <a class="top-link" href="#top">В начало</a>
