@@ -1,5 +1,16 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const viewLinks = document.querySelectorAll(".view-link");
+function updateViewNavigation() {
+  const active = location.hash === "#bots" ? "#bots" : "#projects";
+  for (const link of viewLinks) {
+    if (link.hash === active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", updateViewNavigation);
+updateViewNavigation();
+
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
