@@ -65,8 +65,10 @@ export default async function handler(request) {
     }
     if (request.method !== "POST") return reply({ error: "Метод недоступен." }, 405);
 
-    const secret = process.env.PORTFOLIO_ADMIN_PASSWORD;
-    if (!secret || secret.length < 16) return reply({ error: "Задайте пароль кабинета в настройках Netlify." }, 503);
+    const secret = process.env.PORTFOLIO_ADMIN_PASSWORD
+      || globalThis.Netlify?.env?.get?.("PORTFOLIO_ADMIN_PASSWORD");
+    if (!secret) return reply({ error: "Функция Netlify не получила пароль кабинета." }, 503);
+    if (secret.length < 16) return reply({ error: "Настроенный пароль кабинета короче 16 символов." }, 503);
     const password = request.headers.get("Authorization") || "";
     if (!timingSafeEqual(digest(password), digest("Bearer " + secret))) {
       return reply({ error: "Неверный пароль." }, 401);
