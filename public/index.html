@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="Портфолио веб-проектов. Шесть сайтов с первыми экранами и описаниями.">
+  <title>Портфолио — Веб-дизайн и разработка</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="motion.js" defer></script>
+  <script src="cabinet.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#projects">К проектам</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Портфолио</a>
+      <nav aria-label="Основная навигация">
+        <a class="nav-link" href="#projects">Проекты</a>
+        <a class="nav-link" href="#bots">Боты</a>
+        <a class="nav-link" href="#contacts">Связь</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <img class="hero-image" src="assets/chrome.webp" alt="" width="1400" height="1050" fetchpriority="high">
+          <span class="hero-cross hero-cross-top"></span>
+          <span class="hero-cross hero-cross-bottom"></span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>Веб-дизайн и разработка</p>
+          <h1 id="hero-title">Сайты с<br><strong>характером<span>.</span></strong></h1>
+          <p class="hero-description">Шесть веб-проектов — от сайта салона с онлайн-записью до интерактивного брендбука.</p>
+          <a class="primary-link" href="#projects"><span class="grid-icon" aria-hidden="true"></span>Смотреть проекты</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects shell" aria-labelledby="projects-title">
+      <div class="section-header" data-reveal>
+        <h2 id="projects-title">Избранные проекты</h2>
+        <span class="section-count">6 работ</span>
+      </div>
+      <div class="project-grid">
+        <article class="project-card" data-reveal>
+          <a class="project-preview" href="assets/gold-master-demo.webp" aria-label="Увеличить главный экран Gold Master">
+            <img src="assets/gold-master-demo.webp" alt="Главный экран Gold Master с фотографией салона и онлайн-записью" width="1440" height="900" decoding="async">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">Салон красоты</p>
+            <div class="project-heading">
+              <h3>Gold Master</h3>
+              <a class="visit-link" href="https://gold-master-demo.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт Gold Master в новой вкладке">На сайт</a>
+            </div>
+            <p class="project-description">Сайт салона в Липецке с каталогом услуг, знакомством с мастерами и онлайн-записью.</p>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <a class="project-preview" href="assets/pvhchelyabinsk.webp" aria-label="Увеличить главный экран ОкнаПро">
+            <img src="assets/pvhchelyabinsk.webp" alt="Главный экран ОкнаПро с предложением по остеклению и кнопкой расчёта" width="1440" height="900" decoding="async">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">Окна и остекление</p>
+            <div class="project-heading">
+              <h3>ОкнаПро</h3>
+              <a class="visit-link" href="https://pvhchelyabinsk.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт ОкнаПро в новой вкладке">На сайт</a>
+            </div>
+            <p class="project-description">Демо-сайт оконной компании в Челябинске с примерами остекления и расчётом стоимости.</p>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <a class="project-preview" href="assets/cleaning-svezhest.webp" aria-label="Увеличить главный экран Свежо">
+            <img src="assets/cleaning-svezhest.webp" alt="Главный экран Свежо с интерактивным расчётом стоимости химчистки" width="1440" height="900" loading="lazy" decoding="async">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">Клининг</p>
+            <div class="project-heading">
+              <h3>Свежо</h3>
+              <a class="visit-link" href="https://cleaning-svezhest.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт Свежо в новой вкладке">На сайт</a>
+            </div>
+            <p class="project-description">Сайт химчистки мебели и уборки. Можно рассчитать стоимость, собрать заказ и оставить заявку.</p>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <a class="project-preview" href="assets/brandbookdemo.webp" aria-label="Увеличить главный экран брендбука">
+            <img src="assets/brandbookdemo.webp" alt="Главный экран демо-брендбука с навигацией по правилам фирменного стиля" width="1440" height="900" loading="lazy" decoding="async">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">Фирменный стиль</p>
+            <div class="project-heading">
+              <h3>Брендбук</h3>
+              <a class="visit-link" href="https://brandbookdemo.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт брендбука в новой вкладке">На сайт</a>
+            </div>
+            <p class="project-description">Демо-руководство по стилю бренда. Логотипы, шрифты, тон общения и палитра с копированием HEX-кодов.</p>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <a class="project-preview" href="assets/slivkisalon.webp" aria-label="Увеличить главный экран салона Сливки">
+            <img src="assets/slivkisalon.webp" alt="Главный экран салона Сливки с фотографией окрашивания и кнопкой записи" width="1440" height="900" loading="lazy" decoding="async">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">Салон красоты</p>
+            <div class="project-heading">
+              <h3>Сливки</h3>
+              <a class="visit-link" href="https://slivkisalon.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт салона Сливки в новой вкладке">На сайт</a>
+            </div>
+            <p class="project-description">Сайт салона в Кемерове с прайсом, галереей работ мастеров и формой онлайн-записи.</p>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <a class="project-preview" href="assets/zdrav-klinika.webp" aria-label="Увеличить главный экран клиники Липецкздрав">
+            <img src="assets/zdrav-klinika.webp" alt="Главный экран Липецкздрав с информацией о специалистах и записью на приём" width="1440" height="900" loading="lazy" decoding="async">
+            <span class="expand-icon" aria-hidden="true"></span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">Медицина</p>
+            <div class="project-heading">
+              <h3>Липецкздрав</h3>
+              <a class="visit-link" href="https://zdrav-klinika.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт клиники Липецкздрав в новой вкладке">На сайт</a>
+            </div>
+            <p class="project-description">Сайт клиники с профилями специалистов, ценами на консультации и записью на приём.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="bots" class="projects shell" aria-labelledby="bots-title">
+      <div class="section-header"><h2 id="bots-title">Боты</h2></div>
+      <p class="project-description" id="bots-status" role="status">Боты пока не добавлены.</p>
+      <div class="project-grid" id="bot-grid"></div>
+    </section>
+    <section id="contacts" class="projects shell" aria-labelledby="contacts-title" data-reveal>
+      <div class="section-header"><h2 id="contacts-title">Связаться со мной</h2></div>
+      <div class="contact-links">
+        <a class="visit-link" href="https://t.me/alexandersayk" target="_blank" rel="noopener">Telegram</a>
+        <a class="visit-link" href="https://vk.ru/saykaze" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Портфолио</span>
+      <div class="footer-actions">
+        <button type="button" class="visit-link" id="open-cabinet">Личный кабинет</button>
+        <a class="top-link" href="#top">В начало</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-inner">
+      <div class="viewer-heading">
+        <h2 id="viewer-title"></h2>
+        <form method="dialog">
+          <button class="close-button" aria-label="Закрыть просмотр" autofocus><span aria-hidden="true"></span></button>
+        </form>
+      </div>
+      <img class="viewer-image" alt="" width="1440" height="900">
+      <p class="viewer-description"></p>
+      <div class="viewer-controls">
+        <div class="viewer-step">
+          <button type="button" class="visit-link" data-direction="-1">Назад</button>
+          <span class="viewer-count" aria-live="polite"></span>
+          <button type="button" class="visit-link" data-direction="1">Далее</button>
+        </div>
+        <a class="visit-link viewer-link" target="_blank" rel="noopener">На сайт</a>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viewer cabinet" id="cabinet" aria-labelledby="cabinet-title">
+    <div class="viewer-inner">
+      <div class="viewer-heading">
+        <h2 id="cabinet-title">Личный кабинет</h2>
+        <form method="dialog"><button class="close-button" aria-label="Закрыть кабинет"><span aria-hidden="true"></span></button></form>
+      </div>
+      <p id="cabinet-status" role="status"></p>
+      <form id="login-form" class="cabinet-form">
+        <label>Пароль<input required name="password" type="password" autocomplete="current-password"></label>
+        <button class="visit-link">Войти</button>
+      </form>
+      <div id="editor" hidden>
+        <form id="site-form" class="cabinet-form">
+          <h3>Добавить сайт</h3>
+          <label>Ссылка<input required name="url" type="url" placeholder="https://example.com" maxlength="2000"></label>
+          <label>Описание (необязательно)<textarea name="description" rows="2" maxlength="360"></textarea></label>
+          <button class="visit-link">Получить первый экран и добавить</button>
+        </form>
+        <form id="bot-form" class="cabinet-form">
+          <h3>Добавить бота</h3>
+          <label>Название<input required name="title" maxlength="100"></label>
+          <label>Публичный User ID<input required name="userId" maxlength="80"></label>
+          <label>Описание<textarea required name="description" rows="3" maxlength="360"></textarea></label>
+          <label>Фото (до 1 МБ)<input required name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <button class="visit-link">Добавить бота</button>
+        </form>
+        <button class="visit-link" type="button" id="logout">Выйти</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
