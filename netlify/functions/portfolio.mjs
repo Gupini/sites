@@ -77,6 +77,17 @@ export default async function handler(request) {
     if (payload.length > 1_500_000) return reply({ error: "Файл слишком большой." }, 413);
     const body = JSON.parse(payload);
     if (body.kind === "login") return reply({ ok: true });
+    if (body.kind === "visibility") {
+      let url;
+      try { url = publicUrl(clean(body.url, 2000)); }
+      catch { return reply({ error: "Некорректная ссылка на сайт." }, 400); }
+      if (typeof body.hidden !== "boolean") return reply({ error: "Выберите действие." }, 400);
+      const store = getStore("portfolio-content", { consistency: "strong" });
+      const key = "visibility-" + digest(url).toString("hex");
+      const record = { kind: "visibility", url, hidden: body.hidden, created: Date.now() };
+      await store.setJSON(key, record);
+      return reply(record);
+    }
 
     let record;
     const description = clean(body.description, 360);

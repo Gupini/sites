@@ -6,6 +6,8 @@ const botGrid = document.querySelector("#bot-grid");
 const botStatus = document.querySelector("#bots-status");
 const projectGrid = document.querySelector("#projects .project-grid");
 const template = projectGrid.firstElementChild.cloneNode(true);
+const manageSites = document.querySelector("#manage-sites");
+const visibility = new Map();
 let password = "";
 
 async function api(data, credential = password) {
@@ -42,7 +44,7 @@ function render(record) {
     link.href = record.url;
     link.setAttribute("aria-label", "Открыть сайт «" + record.title + "» в новой вкладке");
     projectGrid.append(card);
-    document.querySelector(".section-count").textContent = "Всего работ — " + projectGrid.children.length;
+    refreshSites();
   } else {
     img.alt = "Фото бота «" + record.title + "»";
     preview.replaceWith(img);
@@ -56,6 +58,53 @@ function render(record) {
     botGrid.append(card);
   }
   document.dispatchEvent(new CustomEvent("portfolio:card", { detail: card }));
+}
+
+function updateCount() {
+  const count = projectGrid.querySelectorAll(".project-card:not([hidden])").length;
+  document.querySelector(".section-count").textContent = "Всего работ — " + count;
+}
+
+function refreshSites() {
+  manageSites.replaceChildren();
+  for (const card of projectGrid.children) {
+    const url = new URL(card.querySelector(".visit-link").href);
+    url.hash = "";
+    card.hidden = visibility.get(url.href) === true;
+
+    const row = document.createElement("li");
+    const label = document.createElement("span");
+    const state = document.createElement("small");
+    const title = card.querySelector("h3").textContent;
+    label.append(title, state);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "visit-link";
+    const showState = () => {
+      state.textContent = card.hidden ? "Скрыт из портфолио" : "На сайте";
+      button.textContent = card.hidden ? "Восстановить" : "Удалить";
+      button.setAttribute("aria-label", button.textContent + " «" + title + "»");
+    };
+    showState();
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const record = await api({ kind: "visibility", url: url.href, hidden: !card.hidden });
+        visibility.set(record.url, record.hidden);
+        card.hidden = record.hidden;
+        showState();
+        updateCount();
+        statusMessage.textContent = record.hidden ? "Сайт удалён из галереи." : "Сайт восстановлен.";
+      } catch (error) {
+        statusMessage.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+    row.append(label, button);
+    manageSites.append(row);
+  }
+  updateCount();
 }
 
 document.querySelector("#open-cabinet").addEventListener("click", () => cabinet.showModal());
@@ -115,7 +164,13 @@ for (const kind of ["site", "bot"]) {
 }
 
 if (location.protocol !== "file:") {
-  api().then((rows) => rows.forEach(render)).catch(() => {
+  api().then((rows) => {
+    for (const row of rows) {
+      if (row.kind === "visibility") visibility.set(row.url, row.hidden);
+    }
+    rows.filter((row) => row.kind === "site" || row.kind === "bot").forEach(render);
+    refreshSites();
+  }).catch(() => {
     botStatus.textContent = "Не удалось загрузить список ботов.";
   });
 }

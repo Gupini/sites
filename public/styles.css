@@ -561,3 +561,26 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 
 iframe#nl-badge-frame { display: none !important; }
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 26px 52px;
+  border-top: 1px solid var(--line);
+}
+.about h2 {
+  margin-top: 15px;
+  font-size: clamp(2.15rem, 4vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -.06em;
+}
+.about-copy { color: var(--muted); line-height: 1.65; }
+.about-copy p + p { margin-top: 12px; }
+.about-copy .visit-link { margin-top: 19px; }
+.manage-sites { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.manage-sites li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.manage-sites small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.project-card[hidden] { display: none; }
+@media (max-width: 650px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+}

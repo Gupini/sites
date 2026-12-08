@@ -31,10 +31,12 @@ if (typeof viewer?.showModal === "function") {
   const visit = viewer.querySelector(".viewer-link");
   let current = 0;
   let opener = null;
+  const visiblePreviews = () => previews.filter((preview) => !preview.closest(".project-card").hidden);
 
   function showProject(index) {
-    current = (index + previews.length) % previews.length;
-    const preview = previews[current];
+    const available = visiblePreviews();
+    current = (index + available.length) % available.length;
+    const preview = available[current];
     const card = preview.closest(".project-card");
     const sourceLink = card.querySelector(".visit-link");
 
@@ -42,19 +44,19 @@ if (typeof viewer?.showModal === "function") {
     image.alt = preview.querySelector("img").alt;
     title.textContent = card.querySelector("h3").textContent;
     description.textContent = card.querySelector(".project-description").textContent;
-    count.textContent = `${current + 1} / ${previews.length}`;
+    count.textContent = `${current + 1} / ${available.length}`;
     visit.href = sourceLink.href;
     visit.setAttribute("aria-label", sourceLink.getAttribute("aria-label"));
   }
 
-  function bindPreview(preview, index) {
+  function bindPreview(preview) {
     preview.setAttribute("aria-haspopup", "dialog");
     preview.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
       event.preventDefault();
       opener = preview;
-      showProject(index);
+      showProject(visiblePreviews().indexOf(preview));
       viewer.showModal();
     });
   }
@@ -62,7 +64,8 @@ if (typeof viewer?.showModal === "function") {
   document.addEventListener("portfolio:card", ({ detail }) => {
     const preview = detail.querySelector(".project-preview");
     if (!preview) return;
-    bindPreview(preview, previews.push(preview) - 1);
+    previews.push(preview);
+    bindPreview(preview);
   });
 
   viewer.querySelectorAll("[data-direction]").forEach((button) => {
