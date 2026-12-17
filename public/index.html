@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="РџРѕСЂС‚С„РѕР»РёРѕ РІРµР±-РїСЂРѕРµРєС‚РѕРІ. РЁРµСЃС‚СЊ СЃР°Р№С‚РѕРІ СЃ РїРµСЂРІС‹РјРё СЌРєСЂР°РЅР°РјРё Рё РѕРїРёСЃР°РЅРёСЏРјРё.">
-  <title>victim mark вЂ” РђР»РµРєСЃР°РЅРґСЂ, РІРµР±-СЂР°Р·СЂР°Р±РѕС‚РєР°</title>
+  <meta name="description" content="Портфолио веб-проектов. Шесть сайтов с первыми экранами и описаниями.">
+  <title>victim mark — Александр, веб-разработка</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23160909'/%3E%3Cpath d='M13 18 32 51 51 18h-9L32 36 22 18z' fill='%23ff5857'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,27 +15,36 @@
     .services { padding-block: clamp(36px, 5vw, 72px); border-bottom: 1px solid var(--line); }
     .services h2 { margin: 0 0 22px; font-size: clamp(1.8rem, 3vw, 2.8rem); letter-spacing: -.04em; }
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 188px), 1fr)); gap: 12px; align-items: start; }
-    .service-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-    .service-card summary { display: flex; justify-content: space-between; gap: 8px; padding: 18px 15px; cursor: pointer; font-weight: 750; list-style: none; }
-    .service-card summary::-webkit-details-marker { display: none; }
-    .service-card summary::after { content: "+"; color: var(--red); }
-    .service-card[open] summary::after { content: "в€’"; }
-    .service-card[open] { border-color: var(--red); }
-    .service-card p { margin: 0; padding: 0 15px 17px; color: var(--muted); line-height: 1.55; }
+    .service-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    .service-card button { display: flex; justify-content: space-between; gap: 8px; padding: 18px 15px; width: 100%; border: 0; border-radius: inherit; background: transparent; text-align: left; cursor: pointer; font-weight: 750; }
+    .service-card button::after { content: "+"; color: var(--red); }
+    .service-card.is-open button::after { content: "−"; }
+    .service-card.is-open { border-color: var(--red); }
+    .service-card p {
+      position: absolute; inset: calc(100% + 5px) 0 auto; z-index: 3;
+      margin: 0; padding: 14px; background: var(--panel); border: 1px solid var(--red);
+      border-radius: 10px; box-shadow: 0 14px 28px #0009; color: var(--white); line-height: 1.55;
+      opacity: 0; visibility: hidden; transform: translateY(-5px);
+      transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+    .services { position: relative; z-index: 2; }
+    .service-card.is-open { z-index: 4; }
+    .service-card.is-open p { opacity: 1; visibility: visible; transform: none; }
+    .service-card p::before { content: ""; position: absolute; inset: -6px 0 auto; height: 6px; }
     body:has(#bots:target) .services { display: none; }
   </style>
   <script src="motion.js" defer></script>
   <script src="cabinet.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#projects">Рљ РїСЂРѕРµРєС‚Р°Рј</a>
+  <a class="skip-link" href="#projects">К проектам</a>
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>victim mark</a>
-      <nav aria-label="РћСЃРЅРѕРІРЅР°СЏ РЅР°РІРёРіР°С†РёСЏ">
-        <a class="nav-link view-link" href="#projects">РџСЂРѕРµРєС‚С‹</a>
-        <a class="nav-link view-link" href="#bots">Р‘РѕС‚С‹</a>
-        <a class="nav-link" href="#contacts">РЎРІСЏР·СЊ</a>
+      <nav aria-label="Основная навигация">
+        <a class="nav-link view-link" href="#projects">Проекты</a>
+        <a class="nav-link view-link" href="#bots">Боты</a>
+        <a class="nav-link" href="#contacts">Связь</a>
       </nav>
     </div>
   </header>
@@ -50,164 +59,168 @@
           </div>
         </div>
         <div class="hero-copy">
-          <p class="eyebrow"><span></span>Р’РµР±-РґРёР·Р°Р№РЅ Рё СЂР°Р·СЂР°Р±РѕС‚РєР°</p>
-          <h1 id="hero-title">РџСЂРёРІРµС‚, СЏ <strong>РђР»РµРєСЃР°РЅРґСЂ<span>.</span></strong></h1>
-          <p class="hero-description">РЎРѕР·РґР°СЋ СЃР°Р№С‚С‹ Рё Р±РѕС‚РѕРІ РґР»СЏ Р±РёР·РЅРµСЃР°. Р”РµР»Р°СЋ Р»РµРЅРґРёРЅРіРё, РєР°С‚Р°Р»РѕРіРё, РєР°Р»СЊРєСѓР»СЏС‚РѕСЂС‹ Рё С„РѕСЂРјС‹ РѕРЅР»Р°Р№РЅ-Р·Р°РїРёСЃРё.</p>
-          <a class="primary-link" href="#projects"><span class="grid-icon" aria-hidden="true"></span>РЎРјРѕС‚СЂРµС‚СЊ РїСЂРѕРµРєС‚С‹</a>
+          <p class="eyebrow"><span></span>Веб-дизайн и разработка</p>
+          <h1 id="hero-title">Привет, я <strong>Александр<span>.</span></strong></h1>
+          <p class="hero-description">Создаю сайты и ботов для бизнеса. Делаю лендинги, каталоги, калькуляторы и формы онлайн-записи.</p>
+          <a class="primary-link" href="#projects"><span class="grid-icon" aria-hidden="true"></span>Смотреть проекты</a>
         </div>
       </div>
     </section>
 
     <section class="services shell" aria-labelledby="services-title" data-reveal>
-      <h2 id="services-title">Р§С‚Рѕ СЏ РґРµР»Р°СЋ</h2>
+      <h2 id="services-title">Что я делаю</h2>
       <div class="services-grid">
-        <details class="service-card">
-          <summary>РЎР°Р№С‚С‹</summary>
-          <p>РЎРѕР·РґР°СЋ Р»РµРЅРґРёРЅРіРё, РєР°С‚Р°Р»РѕРіРё Рё СЃР°Р№С‚С‹ СЃ РѕРЅР»Р°Р№РЅ-Р·Р°РїРёСЃСЊСЋ, С‡С‚РѕР±С‹ РєР»РёРµРЅС‚С‹ РјРѕРіР»Рё СѓР·РЅР°С‚СЊ РѕР± СѓСЃР»СѓРіР°С… Рё СЃСЂР°Р·Сѓ РѕСЃС‚Р°РІРёС‚СЊ Р·Р°СЏРІРєСѓ.</p>
-        </details>
-        <details class="service-card">
-          <summary>Р’РµР±-РґРёР·Р°Р№РЅ</summary>
-          <p>РџСЂРѕРµРєС‚РёСЂСѓСЋ РІРЅРµС€РЅРёР№ РІРёРґ Рё СЃС‚СЂСѓРєС‚СѓСЂСѓ СЃС‚СЂР°РЅРёС†, С‡С‚РѕР±С‹ РїРѕСЃРµС‚РёС‚РµР»СЊ Р±С‹СЃС‚СЂРѕ РЅР°С…РѕРґРёР» РЅСѓР¶РЅРѕРµ Рё РјРѕРі РїРѕР»СЊР·РѕРІР°С‚СЊСЃСЏ СЃР°Р№С‚РѕРј СЃ С‚РµР»РµС„РѕРЅР°.</p>
-        </details>
-        <details class="service-card">
-          <summary>CRM</summary>
-          <p>РќР°СЃС‚СЂР°РёРІР°СЋ СЃРёСЃС‚РµРјС‹ РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ РєР»РёРµРЅС‚Р°РјРё. Р—Р°СЏРІРєРё, РєРѕРЅС‚Р°РєС‚С‹ Рё СЌС‚Р°РїС‹ СЃРґРµР»РѕРє С…СЂР°РЅСЏС‚СЃСЏ РІ РѕРґРЅРѕРј РјРµСЃС‚Рµ, С‡С‚РѕР±С‹ РєРѕРјР°РЅРґР° РІРёРґРµР»Р°, РєРѕРјСѓ Рё РєРѕРіРґР° РѕС‚РІРµС‚РёС‚СЊ.</p>
-        </details>
-        <details class="service-card">
-          <summary>Р‘РѕС‚С‹</summary>
-          <p>Р Р°Р·СЂР°Р±Р°С‚С‹РІР°СЋ Р±РѕС‚РѕРІ, РєРѕС‚РѕСЂС‹Рµ РѕС‚РІРµС‡Р°СЋС‚ РЅР° С‡Р°СЃС‚С‹Рµ РІРѕРїСЂРѕСЃС‹, РїСЂРёРЅРёРјР°СЋС‚ Р·Р°СЏРІРєРё Рё РїРѕРјРѕРіР°СЋС‚ Р·Р°РїРёСЃР°С‚СЊСЃСЏ РЅР° СѓСЃР»СѓРіСѓ РїСЂСЏРјРѕ РІ С‡Р°С‚Рµ.</p>
-        </details>
-        <details class="service-card">
-          <summary>РџР°СЂСЃРµСЂС‹</summary>
-          <p>РџРёС€Сѓ РїСЂРѕРіСЂР°РјРјС‹, РєРѕС‚РѕСЂС‹Рµ СЃРѕР±РёСЂР°СЋС‚ РґР°РЅРЅС‹Рµ РёР· РґРѕСЃС‚СѓРїРЅС‹С… РёСЃС‚РѕС‡РЅРёРєРѕРІ. РќР°РїСЂРёРјРµСЂ, РІС‹РіСЂСѓР¶Р°СЋС‚ С†РµРЅС‹ Рё С‚РѕРІР°СЂС‹ РІ С‚Р°Р±Р»РёС†Сѓ, С‡С‚РѕР±С‹ РёС… Р±С‹Р»Рѕ РїСЂРѕС‰Рµ РѕС‚СЃР»РµР¶РёРІР°С‚СЊ.</p>
-        </details>
+        <div class="service-card">
+          <button type="button" aria-expanded="false" aria-controls="service-1">Сайты</button>
+          <p id="service-1">Создаю лендинги, каталоги и сайты с онлайн-записью, чтобы клиенты могли узнать об услугах и сразу оставить заявку.</p>
+        </div>
+        <div class="service-card">
+          <button type="button" aria-expanded="false" aria-controls="service-2">Веб-дизайн</button>
+          <p id="service-2">Проектирую внешний вид и структуру страниц, чтобы посетитель быстро находил нужное и мог пользоваться сайтом с телефона.</p>
+        </div>
+        <div class="service-card">
+          <button type="button" aria-expanded="false" aria-controls="service-3">CRM</button>
+          <p id="service-3">Настраиваю системы для работы с клиентами. Заявки, контакты и этапы сделок хранятся в одном месте, чтобы команда видела, кому и когда ответить.</p>
+        </div>
+        <div class="service-card">
+          <button type="button" aria-expanded="false" aria-controls="service-4">Боты</button>
+          <p id="service-4">Разрабатываю ботов, которые отвечают на частые вопросы, принимают заявки и помогают записаться на услугу прямо в чате.</p>
+        </div>
+        <div class="service-card">
+          <button type="button" aria-expanded="false" aria-controls="service-5">Парсеры</button>
+          <p id="service-5">Пишу программы, которые собирают данные из доступных источников. Например, выгружают цены и товары в таблицу, чтобы их было проще отслеживать.</p>
+        </div>
       </div>
     </section>
     <script>
-      if (matchMedia("(any-hover: hover)").matches) {
-        for (const card of document.querySelectorAll(".service-card")) {
-          let preview = false;
-          card.addEventListener("pointerenter", (event) => {
-            if (event.pointerType === "mouse" && !card.open) {
-              card.open = true;
-              preview = true;
-            }
-          });
-          card.addEventListener("pointerleave", () => {
-            if (preview) card.open = false;
-            preview = false;
-          });
-          card.querySelector("summary").addEventListener("click", (event) => {
-            if (preview && event.detail > 0) {
-              event.preventDefault();
-              preview = false;
-            }
-          });
+      const serviceCards = [...document.querySelectorAll(".service-card")];
+      function showService(active) {
+        for (const card of serviceCards) {
+          const open = card === active;
+          card.classList.toggle("is-open", open);
+          card.querySelector("button").setAttribute("aria-expanded", String(open));
         }
       }
+      for (const card of serviceCards) {
+        card.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") showService(card);
+        });
+        card.addEventListener("pointerleave", (event) => {
+          if (event.pointerType === "mouse" && card.classList.contains("is-open")) showService(null);
+        });
+        card.querySelector("button").addEventListener("click", () => {
+          showService(card.classList.contains("is-open") ? null : card);
+        });
+      }
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".service-card")) showService(null);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && document.activeElement.closest(".service-card")) showService(null);
+      });
     </script>
     <section id="projects" class="projects shell" aria-labelledby="projects-title">
       <div class="section-header" data-reveal>
-        <h2 id="projects-title">РР·Р±СЂР°РЅРЅС‹Рµ РїСЂРѕРµРєС‚С‹</h2>
-        <span class="section-count">6 СЂР°Р±РѕС‚</span>
+        <h2 id="projects-title">Избранные проекты</h2>
+        <span class="section-count">6 работ</span>
       </div>
       <div class="project-grid">
         <article class="project-card" data-reveal>
-          <a class="project-preview" href="assets/gold-master-demo.webp" aria-label="РЈРІРµР»РёС‡РёС‚СЊ РіР»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ Gold Master">
-            <img src="assets/gold-master-demo.webp" alt="Р“Р»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ Gold Master СЃ С„РѕС‚РѕРіСЂР°С„РёРµР№ СЃР°Р»РѕРЅР° Рё РѕРЅР»Р°Р№РЅ-Р·Р°РїРёСЃСЊСЋ" width="1440" height="900" decoding="async">
+          <a class="project-preview" href="assets/gold-master-demo.webp" aria-label="Увеличить главный экран Gold Master">
+            <img src="assets/gold-master-demo.webp" alt="Главный экран Gold Master с фотографией салона и онлайн-записью" width="1440" height="900" decoding="async">
             <span class="expand-icon" aria-hidden="true"></span>
           </a>
           <div class="project-details">
-            <p class="project-category">РЎР°Р»РѕРЅ РєСЂР°СЃРѕС‚С‹</p>
+            <p class="project-category">Салон красоты</p>
             <div class="project-heading">
               <h3>Gold Master</h3>
-              <a class="visit-link" href="https://gold-master-demo.netlify.app/" target="_blank" rel="noopener" aria-label="РћС‚РєСЂС‹С‚СЊ СЃР°Р№С‚ Gold Master РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ">РќР° СЃР°Р№С‚</a>
+              <a class="visit-link" href="https://gold-master-demo.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт Gold Master в новой вкладке">На сайт</a>
             </div>
-            <p class="project-description">РЎР°Р№С‚ СЃР°Р»РѕРЅР° РІ Р›РёРїРµС†РєРµ СЃ РєР°С‚Р°Р»РѕРіРѕРј СѓСЃР»СѓРі, Р·РЅР°РєРѕРјСЃС‚РІРѕРј СЃ РјР°СЃС‚РµСЂР°РјРё Рё РѕРЅР»Р°Р№РЅ-Р·Р°РїРёСЃСЊСЋ.</p>
+            <p class="project-description">Сайт салона в Липецке с каталогом услуг, знакомством с мастерами и онлайн-записью.</p>
           </div>
         </article>
         <article class="project-card" data-reveal>
-          <a class="project-preview" href="assets/pvhchelyabinsk.webp" aria-label="РЈРІРµР»РёС‡РёС‚СЊ РіР»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ РћРєРЅР°РџСЂРѕ">
-            <img src="assets/pvhchelyabinsk.webp" alt="Р“Р»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ РћРєРЅР°РџСЂРѕ СЃ РїСЂРµРґР»РѕР¶РµРЅРёРµРј РїРѕ РѕСЃС‚РµРєР»РµРЅРёСЋ Рё РєРЅРѕРїРєРѕР№ СЂР°СЃС‡С‘С‚Р°" width="1440" height="900" decoding="async">
+          <a class="project-preview" href="assets/pvhchelyabinsk.webp" aria-label="Увеличить главный экран ОкнаПро">
+            <img src="assets/pvhchelyabinsk.webp" alt="Главный экран ОкнаПро с предложением по остеклению и кнопкой расчёта" width="1440" height="900" decoding="async">
             <span class="expand-icon" aria-hidden="true"></span>
           </a>
           <div class="project-details">
-            <p class="project-category">РћРєРЅР° Рё РѕСЃС‚РµРєР»РµРЅРёРµ</p>
+            <p class="project-category">Окна и остекление</p>
             <div class="project-heading">
-              <h3>РћРєРЅР°РџСЂРѕ</h3>
-              <a class="visit-link" href="https://pvhchelyabinsk.netlify.app/" target="_blank" rel="noopener" aria-label="РћС‚РєСЂС‹С‚СЊ СЃР°Р№С‚ РћРєРЅР°РџСЂРѕ РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ">РќР° СЃР°Р№С‚</a>
+              <h3>ОкнаПро</h3>
+              <a class="visit-link" href="https://pvhchelyabinsk.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт ОкнаПро в новой вкладке">На сайт</a>
             </div>
-            <p class="project-description">Р”РµРјРѕ-СЃР°Р№С‚ РѕРєРѕРЅРЅРѕР№ РєРѕРјРїР°РЅРёРё РІ Р§РµР»СЏР±РёРЅСЃРєРµ СЃ РїСЂРёРјРµСЂР°РјРё РѕСЃС‚РµРєР»РµРЅРёСЏ Рё СЂР°СЃС‡С‘С‚РѕРј СЃС‚РѕРёРјРѕСЃС‚Рё.</p>
+            <p class="project-description">Демо-сайт оконной компании в Челябинске с примерами остекления и расчётом стоимости.</p>
           </div>
         </article>
         <article class="project-card" data-reveal>
-          <a class="project-preview" href="assets/cleaning-svezhest.webp" aria-label="РЈРІРµР»РёС‡РёС‚СЊ РіР»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ РЎРІРµР¶Рѕ">
-            <img src="assets/cleaning-svezhest.webp" alt="Р“Р»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ РЎРІРµР¶Рѕ СЃ РёРЅС‚РµСЂР°РєС‚РёРІРЅС‹Рј СЂР°СЃС‡С‘С‚РѕРј СЃС‚РѕРёРјРѕСЃС‚Рё С…РёРјС‡РёСЃС‚РєРё" width="1440" height="900" loading="lazy" decoding="async">
+          <a class="project-preview" href="assets/cleaning-svezhest.webp" aria-label="Увеличить главный экран Свежо">
+            <img src="assets/cleaning-svezhest.webp" alt="Главный экран Свежо с интерактивным расчётом стоимости химчистки" width="1440" height="900" loading="lazy" decoding="async">
             <span class="expand-icon" aria-hidden="true"></span>
           </a>
           <div class="project-details">
-            <p class="project-category">РљР»РёРЅРёРЅРі</p>
+            <p class="project-category">Клининг</p>
             <div class="project-heading">
-              <h3>РЎРІРµР¶Рѕ</h3>
-              <a class="visit-link" href="https://cleaning-svezhest.netlify.app/" target="_blank" rel="noopener" aria-label="РћС‚РєСЂС‹С‚СЊ СЃР°Р№С‚ РЎРІРµР¶Рѕ РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ">РќР° СЃР°Р№С‚</a>
+              <h3>Свежо</h3>
+              <a class="visit-link" href="https://cleaning-svezhest.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт Свежо в новой вкладке">На сайт</a>
             </div>
-            <p class="project-description">РЎР°Р№С‚ С…РёРјС‡РёСЃС‚РєРё РјРµР±РµР»Рё Рё СѓР±РѕСЂРєРё. РњРѕР¶РЅРѕ СЂР°СЃСЃС‡РёС‚Р°С‚СЊ СЃС‚РѕРёРјРѕСЃС‚СЊ, СЃРѕР±СЂР°С‚СЊ Р·Р°РєР°Р· Рё РѕСЃС‚Р°РІРёС‚СЊ Р·Р°СЏРІРєСѓ.</p>
+            <p class="project-description">Сайт химчистки мебели и уборки. Можно рассчитать стоимость, собрать заказ и оставить заявку.</p>
           </div>
         </article>
         <article class="project-card" data-reveal>
-          <a class="project-preview" href="assets/brandbookdemo.webp" aria-label="РЈРІРµР»РёС‡РёС‚СЊ РіР»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ Р±СЂРµРЅРґР±СѓРєР°">
-            <img src="assets/brandbookdemo.webp" alt="Р“Р»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ РґРµРјРѕ-Р±СЂРµРЅРґР±СѓРєР° СЃ РЅР°РІРёРіР°С†РёРµР№ РїРѕ РїСЂР°РІРёР»Р°Рј С„РёСЂРјРµРЅРЅРѕРіРѕ СЃС‚РёР»СЏ" width="1440" height="900" loading="lazy" decoding="async">
+          <a class="project-preview" href="assets/brandbookdemo.webp" aria-label="Увеличить главный экран брендбука">
+            <img src="assets/brandbookdemo.webp" alt="Главный экран демо-брендбука с навигацией по правилам фирменного стиля" width="1440" height="900" loading="lazy" decoding="async">
             <span class="expand-icon" aria-hidden="true"></span>
           </a>
           <div class="project-details">
-            <p class="project-category">Р¤РёСЂРјРµРЅРЅС‹Р№ СЃС‚РёР»СЊ</p>
+            <p class="project-category">Фирменный стиль</p>
             <div class="project-heading">
-              <h3>Р‘СЂРµРЅРґР±СѓРє</h3>
-              <a class="visit-link" href="https://brandbookdemo.netlify.app/" target="_blank" rel="noopener" aria-label="РћС‚РєСЂС‹С‚СЊ СЃР°Р№С‚ Р±СЂРµРЅРґР±СѓРєР° РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ">РќР° СЃР°Р№С‚</a>
+              <h3>Брендбук</h3>
+              <a class="visit-link" href="https://brandbookdemo.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт брендбука в новой вкладке">На сайт</a>
             </div>
-            <p class="project-description">Р”РµРјРѕ-СЂСѓРєРѕРІРѕРґСЃС‚РІРѕ РїРѕ СЃС‚РёР»СЋ Р±СЂРµРЅРґР°. Р›РѕРіРѕС‚РёРїС‹, С€СЂРёС„С‚С‹, С‚РѕРЅ РѕР±С‰РµРЅРёСЏ Рё РїР°Р»РёС‚СЂР° СЃ РєРѕРїРёСЂРѕРІР°РЅРёРµРј HEX-РєРѕРґРѕРІ.</p>
+            <p class="project-description">Демо-руководство по стилю бренда. Логотипы, шрифты, тон общения и палитра с копированием HEX-кодов.</p>
           </div>
         </article>
         <article class="project-card" data-reveal>
-          <a class="project-preview" href="assets/slivkisalon.webp" aria-label="РЈРІРµР»РёС‡РёС‚СЊ РіР»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ СЃР°Р»РѕРЅР° РЎР»РёРІРєРё">
-            <img src="assets/slivkisalon.webp" alt="Р“Р»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ СЃР°Р»РѕРЅР° РЎР»РёРІРєРё СЃ С„РѕС‚РѕРіСЂР°С„РёРµР№ РѕРєСЂР°С€РёРІР°РЅРёСЏ Рё РєРЅРѕРїРєРѕР№ Р·Р°РїРёСЃРё" width="1440" height="900" loading="lazy" decoding="async">
+          <a class="project-preview" href="assets/slivkisalon.webp" aria-label="Увеличить главный экран салона Сливки">
+            <img src="assets/slivkisalon.webp" alt="Главный экран салона Сливки с фотографией окрашивания и кнопкой записи" width="1440" height="900" loading="lazy" decoding="async">
             <span class="expand-icon" aria-hidden="true"></span>
           </a>
           <div class="project-details">
-            <p class="project-category">РЎР°Р»РѕРЅ РєСЂР°СЃРѕС‚С‹</p>
+            <p class="project-category">Салон красоты</p>
             <div class="project-heading">
-              <h3>РЎР»РёРІРєРё</h3>
-              <a class="visit-link" href="https://slivkisalon.netlify.app/" target="_blank" rel="noopener" aria-label="РћС‚РєСЂС‹С‚СЊ СЃР°Р№С‚ СЃР°Р»РѕРЅР° РЎР»РёРІРєРё РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ">РќР° СЃР°Р№С‚</a>
+              <h3>Сливки</h3>
+              <a class="visit-link" href="https://slivkisalon.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт салона Сливки в новой вкладке">На сайт</a>
             </div>
-            <p class="project-description">РЎР°Р№С‚ СЃР°Р»РѕРЅР° РІ РљРµРјРµСЂРѕРІРµ СЃ РїСЂР°Р№СЃРѕРј, РіР°Р»РµСЂРµРµР№ СЂР°Р±РѕС‚ РјР°СЃС‚РµСЂРѕРІ Рё С„РѕСЂРјРѕР№ РѕРЅР»Р°Р№РЅ-Р·Р°РїРёСЃРё.</p>
+            <p class="project-description">Сайт салона в Кемерове с прайсом, галереей работ мастеров и формой онлайн-записи.</p>
           </div>
         </article>
         <article class="project-card" data-reveal>
-          <a class="project-preview" href="assets/zdrav-klinika.webp" aria-label="РЈРІРµР»РёС‡РёС‚СЊ РіР»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ РєР»РёРЅРёРєРё Р›РёРїРµС†РєР·РґСЂР°РІ">
-            <img src="assets/zdrav-klinika.webp" alt="Р“Р»Р°РІРЅС‹Р№ СЌРєСЂР°РЅ Р›РёРїРµС†РєР·РґСЂР°РІ СЃ РёРЅС„РѕСЂРјР°С†РёРµР№ Рѕ СЃРїРµС†РёР°Р»РёСЃС‚Р°С… Рё Р·Р°РїРёСЃСЊСЋ РЅР° РїСЂРёС‘Рј" width="1440" height="900" loading="lazy" decoding="async">
+          <a class="project-preview" href="assets/zdrav-klinika.webp" aria-label="Увеличить главный экран клиники Липецкздрав">
+            <img src="assets/zdrav-klinika.webp" alt="Главный экран Липецкздрав с информацией о специалистах и записью на приём" width="1440" height="900" loading="lazy" decoding="async">
             <span class="expand-icon" aria-hidden="true"></span>
           </a>
           <div class="project-details">
-            <p class="project-category">РњРµРґРёС†РёРЅР°</p>
+            <p class="project-category">Медицина</p>
             <div class="project-heading">
-              <h3>Р›РёРїРµС†РєР·РґСЂР°РІ</h3>
-              <a class="visit-link" href="https://zdrav-klinika.netlify.app/" target="_blank" rel="noopener" aria-label="РћС‚РєСЂС‹С‚СЊ СЃР°Р№С‚ РєР»РёРЅРёРєРё Р›РёРїРµС†РєР·РґСЂР°РІ РІ РЅРѕРІРѕР№ РІРєР»Р°РґРєРµ">РќР° СЃР°Р№С‚</a>
+              <h3>Липецкздрав</h3>
+              <a class="visit-link" href="https://zdrav-klinika.netlify.app/" target="_blank" rel="noopener" aria-label="Открыть сайт клиники Липецкздрав в новой вкладке">На сайт</a>
             </div>
-            <p class="project-description">РЎР°Р№С‚ РєР»РёРЅРёРєРё СЃ РїСЂРѕС„РёР»СЏРјРё СЃРїРµС†РёР°Р»РёСЃС‚РѕРІ, С†РµРЅР°РјРё РЅР° РєРѕРЅСЃСѓР»СЊС‚Р°С†РёРё Рё Р·Р°РїРёСЃСЊСЋ РЅР° РїСЂРёС‘Рј.</p>
+            <p class="project-description">Сайт клиники с профилями специалистов, ценами на консультации и записью на приём.</p>
           </div>
         </article>
       </div>
     </section>
     <section id="bots" class="projects shell" aria-labelledby="bots-title">
-      <div class="section-header"><h2 id="bots-title">Р‘РѕС‚С‹</h2></div>
-      <p class="project-description" id="bots-status" role="status">Р‘РѕС‚С‹ РїРѕРєР° РЅРµ РґРѕР±Р°РІР»РµРЅС‹.</p>
+      <div class="section-header"><h2 id="bots-title">Боты</h2></div>
+      <p class="project-description" id="bots-status" role="status">Боты пока не добавлены.</p>
       <div class="project-grid" id="bot-grid"></div>
     </section>
     <section id="contacts" class="projects shell" aria-labelledby="contacts-title" data-reveal>
-      <div class="section-header"><h2 id="contacts-title">РЎРІСЏР·Р°С‚СЊСЃСЏ СЃРѕ РјРЅРѕР№</h2></div>
+      <div class="section-header"><h2 id="contacts-title">Связаться со мной</h2></div>
       <div class="contact-links">
         <a class="visit-link" href="https://t.me/alexandersayk" target="_blank" rel="noopener">Telegram</a>
-        <a class="visit-link" href="https://vk.ru/saykaze" target="_blank" rel="noopener">Р’РљРѕРЅС‚Р°РєС‚Рµ</a>
+        <a class="visit-link" href="https://vk.ru/saykaze" target="_blank" rel="noopener">ВКонтакте</a>
       </div>
     </section>
   </main>
@@ -216,8 +229,8 @@
     <div class="shell footer-inner">
       <span class="brand"><span class="brand-mark" aria-hidden="true"></span>victim mark</span>
       <div class="footer-actions">
-        <button type="button" class="visit-link" id="open-cabinet">Р›РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚</button>
-        <a class="top-link" href="#top">Р’ РЅР°С‡Р°Р»Рѕ</a>
+        <button type="button" class="visit-link" id="open-cabinet">Личный кабинет</button>
+        <a class="top-link" href="#top">В начало</a>
       </div>
     </div>
   </footer>
@@ -227,52 +240,52 @@
       <div class="viewer-heading">
         <h2 id="viewer-title"></h2>
         <form method="dialog">
-          <button class="close-button" aria-label="Р—Р°РєСЂС‹С‚СЊ РїСЂРѕСЃРјРѕС‚СЂ" autofocus><span aria-hidden="true"></span></button>
+          <button class="close-button" aria-label="Закрыть просмотр" autofocus><span aria-hidden="true"></span></button>
         </form>
       </div>
       <img class="viewer-image" alt="" width="1440" height="900">
       <p class="viewer-description"></p>
       <div class="viewer-controls">
         <div class="viewer-step">
-          <button type="button" class="visit-link" data-direction="-1">РќР°Р·Р°Рґ</button>
+          <button type="button" class="visit-link" data-direction="-1">Назад</button>
           <span class="viewer-count" aria-live="polite"></span>
-          <button type="button" class="visit-link" data-direction="1">Р”Р°Р»РµРµ</button>
+          <button type="button" class="visit-link" data-direction="1">Далее</button>
         </div>
-        <a class="visit-link viewer-link" target="_blank" rel="noopener">РќР° СЃР°Р№С‚</a>
+        <a class="visit-link viewer-link" target="_blank" rel="noopener">На сайт</a>
       </div>
     </div>
   </dialog>
   <dialog class="viewer cabinet" id="cabinet" aria-labelledby="cabinet-title">
     <div class="viewer-inner">
       <div class="viewer-heading">
-        <h2 id="cabinet-title">Р›РёС‡РЅС‹Р№ РєР°Р±РёРЅРµС‚</h2>
-        <form method="dialog"><button class="close-button" aria-label="Р—Р°РєСЂС‹С‚СЊ РєР°Р±РёРЅРµС‚"><span aria-hidden="true"></span></button></form>
+        <h2 id="cabinet-title">Личный кабинет</h2>
+        <form method="dialog"><button class="close-button" aria-label="Закрыть кабинет"><span aria-hidden="true"></span></button></form>
       </div>
       <p id="cabinet-status" role="status"></p>
       <form id="login-form" class="cabinet-form">
-        <label>РџР°СЂРѕР»СЊ<input required name="password" type="password" autocomplete="current-password"></label>
-        <button class="visit-link">Р’РѕР№С‚Рё</button>
+        <label>Пароль<input required name="password" type="password" autocomplete="current-password"></label>
+        <button class="visit-link">Войти</button>
       </form>
       <div id="editor" hidden>
         <form id="site-form" class="cabinet-form">
-          <h3>Р”РѕР±Р°РІРёС‚СЊ СЃР°Р№С‚</h3>
-          <label>РЎСЃС‹Р»РєР°<input required name="url" type="url" placeholder="https://example.com" maxlength="2000"></label>
-          <label>РћРїРёСЃР°РЅРёРµ (РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕ)<textarea name="description" rows="2" maxlength="360"></textarea></label>
-          <button class="visit-link">РџРѕР»СѓС‡РёС‚СЊ РїРµСЂРІС‹Р№ СЌРєСЂР°РЅ Рё РґРѕР±Р°РІРёС‚СЊ</button>
+          <h3>Добавить сайт</h3>
+          <label>Ссылка<input required name="url" type="url" placeholder="https://example.com" maxlength="2000"></label>
+          <label>Описание (необязательно)<textarea name="description" rows="2" maxlength="360"></textarea></label>
+          <button class="visit-link">Получить первый экран и добавить</button>
         </form>
         <section class="cabinet-form" aria-labelledby="manage-sites-title">
-          <h3 id="manage-sites-title">РЈРїСЂР°РІР»РµРЅРёРµ СЃР°Р№С‚Р°РјРё</h3>
+          <h3 id="manage-sites-title">Управление сайтами</h3>
           <ul id="manage-sites" class="manage-sites"></ul>
         </section>
         <form id="bot-form" class="cabinet-form">
-          <h3>Р”РѕР±Р°РІРёС‚СЊ Р±РѕС‚Р°</h3>
-          <label>РќР°Р·РІР°РЅРёРµ<input required name="title" maxlength="100"></label>
-          <label>РџСѓР±Р»РёС‡РЅС‹Р№ User ID<input required name="userId" maxlength="80"></label>
-          <label>РћРїРёСЃР°РЅРёРµ<textarea required name="description" rows="3" maxlength="360"></textarea></label>
-          <label>Р¤РѕС‚Рѕ (РґРѕ 1 РњР‘)<input required name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
-          <button class="visit-link">Р”РѕР±Р°РІРёС‚СЊ Р±РѕС‚Р°</button>
+          <h3>Добавить бота</h3>
+          <label>Название<input required name="title" maxlength="100"></label>
+          <label>Публичный User ID<input required name="userId" maxlength="80"></label>
+          <label>Описание<textarea required name="description" rows="3" maxlength="360"></textarea></label>
+          <label>Фото (до 1 МБ)<input required name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <button class="visit-link">Добавить бота</button>
         </form>
-        <button class="visit-link" type="button" id="logout">Р’С‹Р№С‚Рё</button>
+        <button class="visit-link" type="button" id="logout">Выйти</button>
       </div>
     </div>
   </dialog>
